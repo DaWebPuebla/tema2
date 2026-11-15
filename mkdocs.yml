@@ -23,5 +23,14 @@ nav:
       - Aplicaciones (java): servidores_aplicaciones/aplicaciones_java.md
       - Servidor de aplicaciones Tomcat: servidores_aplicaciones/servidor_tomcat.md
       - Configuración de Tomcat: servidores_aplicaciones/configuracion_tomcat.md
-      - Despliegue de aplicaciones en Tomcat: servidores_aplicaciones/despliegue_aplicaciones_tomcat.md 
+      - Despliegue de aplicaciones en Tomcat: servidores_aplicaciones/despliegue_aplicaciones_tomcat.md
+  - Docker: 
+      - Introducción: docker/introduccion.md
+      - Instalación de Docker: docker/instalacion_docker.md
+      - Primeros pasos con Docker: docker/primeros_pasos_docker.md
+      - Contenedores: docker/contenedores.md
+      - Imágenes: docker/imagenes.md
+      - Dockerfile: docker/dockerfile.md
+      - Docker Compose: docker/docker_compose.md
+      - Despliegue de aplicaciones con Docker: docker/despliegue_aplicaciones_docker.md
   - Referencias: referencias.md
