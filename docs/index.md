@@ -36,4 +36,4 @@ Este contenido está licenciado bajo la Licencia Creative Commons Atribución 4.
 
 ### Versiones
 
-* Noviembre 2026 - versión 1.0: Publicación inicial del tema 1 de Despliegues de aplicaciones web. (Curso 2026-2027).
+* Noviembre 2026 - versión 1.0: Publicación inicial del tema 2 de Despliegues de aplicaciones web. (Curso 2026-2027).
