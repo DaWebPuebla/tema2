@@ -33,4 +33,9 @@ nav:
       - Dockerfile: docker/dockerfile.md
       - Docker Compose: docker/docker_compose.md
       - Despliegue de aplicaciones con Docker: docker/despliegue_aplicaciones_docker.md
+  - AWS:
+      - Introducción: aws/introduccion.md
+      - Servicios de AWS: aws/servicios_aws.md
+      - Uso de Laboratorio: aws/uso_laboratorio.md
+      - Despliegue de instancia EC2: aws/despliegue_instancia_ec2.md
   - Referencias: referencias.md
