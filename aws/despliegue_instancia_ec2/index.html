@@ -1,0 +1,1419 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://DaWebPuebla.github.io/tema2/aws/despliegue_instancia_ec2/">
+      
+      
+        <link rel="prev" href="../uso_laboratorio/">
+      
+      
+        <link rel="next" href="../../referencias/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Despliegue de instancia EC2 - Despliegue de Aplicaciones Web - Tema 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/styles.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#despliegue-de-una-instancia-ec2-en-aws" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Despliegue de Aplicaciones Web - Tema 2" class="md-header__button md-logo" aria-label="Despliegue de Aplicaciones Web - Tema 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Despliegue de Aplicaciones Web - Tema 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Despliegue de instancia EC2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Despliegue de Aplicaciones Web - Tema 2" class="md-nav__button md-logo" aria-label="Despliegue de Aplicaciones Web - Tema 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Despliegue de Aplicaciones Web - Tema 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servidores de Aplicaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Servidores de Aplicaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/servidores_aplicaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servidores de Aplicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/aplicaciones_java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicaciones (java)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/servidor_tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servidor de aplicaciones Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/configuracion_tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuración de Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/despliegue_aplicaciones_tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de aplicaciones en Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/instalacion_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/primeros_pasos_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos con Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/contenedores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenedores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/imagenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imágenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/dockerfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dockerfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/docker_compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/despliegue_aplicaciones_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de aplicaciones con Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AWS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../servicios_aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicios de AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uso_laboratorio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de instancia EC2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de instancia EC2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instancia EC2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instancia EC2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-una-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de una instancia EC2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de una instancia EC2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claves-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claves de acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-red-y-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de red y seguridad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-almacenamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de almacenamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lanzar-la-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanzar la instancia EC2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceso-a-la-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso a la instancia EC2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre-de-la-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cierre de la instancia EC2
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instancia EC2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instancia EC2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-una-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de una instancia EC2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de una instancia EC2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claves-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claves de acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-red-y-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de red y seguridad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-almacenamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de almacenamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lanzar-la-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanzar la instancia EC2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceso-a-la-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso a la instancia EC2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre-de-la-instancia-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cierre de la instancia EC2
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="despliegue-de-una-instancia-ec2-en-aws">Despliegue de una Instancia EC2 en AWS</h1>
+<p>En este tutorial, aprenderás cómo desplegar una instancia EC2 en AWS. En este caso, utilizaremos el laboratorio de AWS Academy que hemos iniciado en la sección anterior. A través de este laboratorio, podrás acceder a los servicios de AWS y realizar prácticas en un entorno seguro y controlado.</p>
+<p>Para acceder a los servicios de AWS, puedes pulsar en el enlace de la parte superior izquierda del laboratorio (en estado Verde) y acceder a la consola de AWS. Una vez dentro, podrás crear y administrar instancias EC2, así como otros recursos de AWS.</p>
+<figure>
+    <img src="../../img/accesoaws.png" alt="Consola de AWS" width="800">
+    <figcaption>Consola de AWS</figcaption>
+</figure>
+
+<h2 id="instancia-ec2">Instancia EC2</h2>
+<p>Las instancias EC2 son servidores virtuales que se ejecutan en la nube de AWS. Estas instancias pueden ser utilizadas para ejecutar aplicaciones, almacenar datos y realizar otras tareas relacionadas con la computación en la nube.</p>
+<p>Es importante tener en cuenta que las instancias EC2 pueden ser configuradas con diferentes tipos de hardware, sistemas operativos y configuraciones de red, lo que permite a los usuarios personalizar sus instancias según sus necesidades específicas.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>El uso de instancias EC2 puede generar costos adicionales en tu cuenta de AWS. Asegúrate de revisar los precios y las políticas de facturación de AWS antes de crear y utilizar instancias EC2. Además, es importante seguir las mejores prácticas de seguridad al configurar y administrar tus instancias EC2 para proteger tus datos y aplicaciones en la nube.</p>
+</div>
+<p>Vamos a ver como crear una instancia EC2 en AWS utilizando el laboratorio de AWS Academy.</p>
+<h3 id="creacion-de-una-instancia-ec2">Creación de una instancia EC2</h3>
+<p>Como primer paso, vamos a crear una instancia EC2 en AWS. Para ello, sigue los siguientes pasos:</p>
+<ol>
+<li>En la parte superior izquierda de la consola de AWS, haz clic en el enlace "Servicios" y selecciona "EC2" en la sección de "Computación".</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Si no encuentras la opción de EC2, puedes utilizar la barra de búsqueda en la parte superior de la consola de AWS para buscar "EC2" y acceder al servicio.</p>
+</div>
+<ol>
+<li>En la página de EC2, haz clic en el botón "Launch Instance" (Lanzar Instancia) para iniciar el proceso de creación de una nueva instancia EC2.</li>
+</ol>
+<figure>
+    <img src="../../img/lanzarinstancia.png" alt="Lanzar Instancia EC2" width="400">
+    <figcaption>Lanzar Instancia EC2</figcaption>
+</figure>
+
+<p>A continuación, vamos a ver alguna de las opciones de configuración que podemos seleccionar al crear una instancia EC2 en AWS.</p>
+<ul>
+<li><strong>Nombre de la instancia</strong>: Puedes asignar un nombre a tu instancia EC2 para identificarla fácilmente en la consola de AWS.</li>
+<li><strong>Imagen de la máquina (AMI)</strong>: Puedes seleccionar una imagen de máquina de Amazon (AMI) que contenga el sistema operativo y las aplicaciones que deseas ejecutar en tu instancia EC2. AWS ofrece una variedad de AMIs preconfiguradas, así como la opción de crear tus propias AMIs personalizadas.</li>
+</ul>
+<p>Para nuestro caso, utilizaremos una imagen de máquina de Amazon (AMI) que contenga el sistema operativo Ubuntu Server 26.04 LTS. Además utiliza la arquitectura x86_64 y es de tipo HVM (Hardware Virtual Machine). Esta imagen de máquina de Amazon (AMI) es proporcionada por AWS y está disponible de forma gratuita para su uso en el laboratorio de AWS Academy.</p>
+<ul>
+<li><strong>Tipo de instancia</strong>: Puedes seleccionar el tipo de instancia que deseas utilizar, que determina la cantidad de recursos de hardware (CPU, memoria, almacenamiento) asignados a tu instancia EC2. AWS ofrece una variedad de tipos de instancias para diferentes casos de uso y necesidades de rendimiento.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Es importante seleccionar un tipo de instancia que se ajuste a tus necesidades y presupuesto, ya que los diferentes tipos de instancias tienen diferentes costos asociados. Asegúrate de revisar los precios y las políticas de facturación de AWS antes de seleccionar un tipo de instancia.</p>
+</div>
+<p>Para nuestro caso, utilizaremos el tipo de instancia "t3.micro", que es elegible para el nivel gratuito de AWS y proporciona un equilibrio entre rendimiento y costo para aplicaciones de baja a moderada carga de trabajo.</p>
+<ol>
+<li><strong>Claves de acceso (Key Pair)</strong>: Puedes seleccionar un par de claves existente o crear uno nuevo para acceder a tu instancia EC2 de forma segura. Las claves de acceso son utilizadas para autenticarte en tu instancia EC2 mediante SSH (Secure Shell) y garantizar la seguridad de tus datos y aplicaciones en la nube.</li>
+</ol>
+<h4 id="claves-de-acceso">Claves de acceso</h4>
+<p>Las claves de acceso o "Key Pair" son un par de claves criptográficas utilizadas para autenticarte en tu instancia EC2 de forma segura. Estas claves consisten en una clave pública y una clave privada, que se utilizan para establecer una conexión segura mediante SSH (Secure Shell) con tu instancia EC2.</p>
+<p>Es importante generar un nuevo par de claves para asegurarnos de que tenemos acceso seguro a nuestra instancia EC2. Para ello, sigue los siguientes pasos:</p>
+<ol>
+<li>En la sección de "Claves de acceso" (Key Pair), selecciona la opción "Crear un nuevo par de claves" (Create a new key pair).</li>
+<li>Ingresa un nombre para tu par de claves y selecciona el formato de archivo que deseas utilizar para descargar la clave privada (PEM o PPK).</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Es importante guardar la clave privada en un lugar seguro y no compartirla con nadie, ya que es necesaria para acceder a tu instancia EC2 de forma segura. Además, asegúrate de realizar una copia de seguridad de tu clave privada en caso de pérdida o daño del archivo.</p>
+</div>
+<p>En el caso de utilizar Linux o Windows es recomendable utilizar el formato PEM, mientras que en el caso de utilizar Windows con PuTTY es recomendable utilizar el formato PPK.</p>
+<p>Una vez creada la clave y guardada en un lugar seguro, vamos a continuar con la creación de nuestra instancia EC2 en AWS. Asegúrate de tener la clave privada disponible para acceder a tu instancia EC2 una vez que esté en funcionamiento.</p>
+<h4 id="configuracion-de-red-y-seguridad">Configuración de red y seguridad</h4>
+<p>Para garantizar la seguridad de tu instancia EC2, es importante configurar adecuadamente las opciones de red y seguridad. AWS proporciona un conjunto de herramientas y configuraciones para proteger tus instancias EC2 y controlar el acceso a ellas.</p>
+<ul>
+<li>
+<p><strong>Grupo de seguridad (Security Group)</strong>: Puedes crear un grupo de seguridad para tu instancia EC2, que actúa como un firewall virtual y controla el tráfico de red entrante y saliente hacia tu instancia. Puedes definir reglas de seguridad para permitir o denegar el acceso a tu instancia desde direcciones IP específicas, puertos y protocolos. Es importante definir reglas de seguridad adecuadas para proteger tu instancia EC2 y garantizar que solo los usuarios autorizados puedan acceder a ella.</p>
+</li>
+<li>
+<p><strong>Redes y subredes (VPC y Subnet)</strong>: Puedes seleccionar la red virtual (VPC) y la subred en la que deseas lanzar tu instancia EC2. AWS proporciona una red virtual aislada para cada cuenta de AWS, lo que permite a los usuarios crear y administrar sus propias redes privadas en la nube. Es importante seleccionar la red y subred adecuadas para tu instancia EC2, teniendo en cuenta factores como la disponibilidad, el rendimiento y la seguridad.</p>
+</li>
+</ul>
+<p>Para nuestro caso, utilizaremos la red virtual (VPC) predeterminada proporcionada por AWS y la subred predeterminada asociada a esa VPC. Esto nos permitirá lanzar nuestra instancia EC2 en un entorno seguro y controlado, sin necesidad de configurar redes adicionales. Además, utilizaremos un grupo de seguridad predeterminado que permite el acceso SSH (puerto 22) desde cualquier dirección IP, lo que nos permitirá conectarnos a nuestra instancia EC2 de forma segura.</p>
+<p>También para nuestro caso, vamos a habilitar el acceso HTTP (puerto 80) y HTTPS (puerto 443) en nuestro grupo de seguridad, lo que nos permitirá acceder a nuestra instancia EC2 a través de un navegador web y utilizar aplicaciones web alojadas en nuestra instancia.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Es importante mencionar que no es una buena práctica habilitar el acceso SSH desde cualquier dirección IP, ya que esto puede representar un riesgo de seguridad. En un entorno de producción, se recomienda restringir el acceso SSH a direcciones IP específicas o utilizar métodos de autenticación más seguros, como VPN o autenticación multifactor.</p>
+</div>
+<h4 id="configuracion-de-almacenamiento">Configuración de almacenamiento</h4>
+<p>Para acabar, vamos a configurar el almacenamiento de nuestra instancia EC2. AWS proporciona diferentes opciones de almacenamiento para tus instancias EC2, como almacenamiento en bloque (EBS) y almacenamiento efímero (Instance Store). En nuestro caso, utilizaremos el almacenamiento en bloque (EBS) para nuestra instancia EC2.</p>
+<p>En nuestro caso, vamos a utilizar un volumen de almacenamiento EBS de 8 GB con el tipo de volumen "General Purpose SSD (gp2)". Este tipo de volumen proporciona un buen equilibrio entre rendimiento y costo para aplicaciones de uso general.</p>
+<p>Además, no vamos a añadir un sistema de archivos adicional, ya que el volumen raíz de nuestra instancia EC2 será suficiente para nuestras necesidades en este tutorial.</p>
+<h3 id="lanzar-la-instancia-ec2">Lanzar la instancia EC2</h3>
+<p>Una vez configuradas todas las opciones de nuestra instancia EC2, podemos proceder a lanzarla. Para ello, haz clic en el botón "Launch" (Lanzar) en la parte inferior de la página de configuración de la instancia.</p>
+<figure>
+    <img src="../../img/iniciook.png" alt="Lanzar Instancia EC2" width="400">
+    <figcaption>Lanzar Instancia EC2 con éxito</figcaption>
+</figure>
+
+<h2 id="acceso-a-la-instancia-ec2">Acceso a la instancia EC2</h2>
+<p>Una vez lanzada nuestra instancia EC2, podemos acceder a ella utilizando la clave privada que generamos anteriormente y un cliente SSH. Para ello, sigue los siguientes pasos:</p>
+<ol>
+<li>Abre un terminal en tu computadora y navega hasta el directorio donde guardaste la clave privada (archivo .pem o .ppk).</li>
+<li>Cambia los permisos de la clave privada para que solo el propietario pueda leerla y escribirla. En Linux o macOS, puedes utilizar el siguiente comando:</li>
+</ol>
+<p><div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">400</span><span class="w"> </span>nombre_de_tu_clave.pem
+</code></pre></div>
+En Windows, si estás utilizando PuTTY, no es necesario cambiar los permisos de la clave privada.</p>
+<ol>
+<li>Conéctate a tu instancia EC2 utilizando el cliente SSH y la clave privada. En Linux o macOS, puedes utilizar el siguiente comando:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-i<span class="w"> </span>nombre_de_tu_clave.pem<span class="w"> </span>ubuntu@dirección_ip_de_tu_instancia
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>La dirección IP de tu instancia EC2 se puede encontrar en la consola de AWS, en la sección de "Instancias" (Instances) de EC2. Asegúrate de reemplazar "dirección_ip_de_tu_instancia" con la dirección IP pública de tu instancia EC2.</p>
+</div>
+<p>La primera vez que te conectes a tu instancia EC2, es posible que recibas un mensaje de advertencia sobre la autenticidad del host. Acepta la advertencia para continuar con la conexión.</p>
+<figure>
+    <img src="../../img/conexionOK.png" alt="Conexión SSH a Instancia EC2" width="600">
+    <figcaption>Conexión SSH a Instancia EC2</figcaption>
+</figure>
+
+<p>A partir de aquí, ya estás conectado a tu instancia EC2 y puedes comenzar a administrar y configurar tu servidor virtual en la nube de AWS. Puedes instalar aplicaciones, configurar servicios y realizar otras tareas relacionadas con la computación en la nube.</p>
+<h2 id="cierre-de-la-instancia-ec2">Cierre de la instancia EC2</h2>
+<p>Recuerda que una vez que hayas terminado de utilizar tu instancia EC2, es importante detenerla o terminarla para evitar costos adicionales en tu cuenta de AWS. Puedes detener tu instancia EC2 desde la consola de AWS, en la sección de "Instancias" (Instances) de EC2, seleccionando tu instancia y haciendo clic en el botón "Stop" (Detener) o "Terminate" (Terminar).</p>
+<p>Además no olvides cerrar el laboratorio de AWS Academy una vez que hayas terminado de utilizar los servicios de AWS. Esto liberará los recursos utilizados en el laboratorio y permitirá a otros estudiantes acceder a ellos.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Víctor Suárez. IES La Puebla de Vicar.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

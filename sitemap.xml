@@ -2,70 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/introduccion/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/referencias/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://DaWebPuebla.github.io/tema2/aws/despliegue_instancia_ec2/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://DaWebPuebla.github.io/tema2/aws/introduccion/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://DaWebPuebla.github.io/tema2/aws/servicios_aws/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://DaWebPuebla.github.io/tema2/aws/uso_laboratorio/</loc>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/contenedores/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/despliegue_aplicaciones_docker/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/docker_compose/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/dockerfile/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/imagenes/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/instalacion_docker/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/introduccion/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/docker/primeros_pasos_docker/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/servidores_aplicaciones/aplicaciones_java/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/servidores_aplicaciones/configuracion_tomcat/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/servidores_aplicaciones/despliegue_aplicaciones_tomcat/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/servidores_aplicaciones/introduccion/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/servidores_aplicaciones/servidor_tomcat/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://DaWebPuebla.github.io/tema2/servidores_aplicaciones/servidores_aplicaciones/</loc>
-         <lastmod>2026-11-15</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>

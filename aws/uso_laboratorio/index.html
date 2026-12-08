@@ -1,0 +1,1325 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://DaWebPuebla.github.io/tema2/aws/uso_laboratorio/">
+      
+      
+        <link rel="prev" href="../servicios_aws/">
+      
+      
+        <link rel="next" href="../despliegue_instancia_ec2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Uso de Laboratorio - Despliegue de Aplicaciones Web - Tema 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/styles.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#uso-del-laboratorio-de-aws-academy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Despliegue de Aplicaciones Web - Tema 2" class="md-header__button md-logo" aria-label="Despliegue de Aplicaciones Web - Tema 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Despliegue de Aplicaciones Web - Tema 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Uso de Laboratorio
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Despliegue de Aplicaciones Web - Tema 2" class="md-nav__button md-logo" aria-label="Despliegue de Aplicaciones Web - Tema 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Despliegue de Aplicaciones Web - Tema 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servidores de Aplicaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Servidores de Aplicaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/servidores_aplicaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servidores de Aplicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/aplicaciones_java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicaciones (java)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/servidor_tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servidor de aplicaciones Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/configuracion_tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuración de Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../servidores_aplicaciones/despliegue_aplicaciones_tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de aplicaciones en Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/instalacion_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/primeros_pasos_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos con Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/contenedores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenedores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/imagenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imágenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/dockerfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dockerfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/docker_compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/despliegue_aplicaciones_docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de aplicaciones con Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AWS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../servicios_aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicios de AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#limitaciones-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceso-al-laboratorio-de-aws-academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso al laboratorio de AWS Academy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acceso al laboratorio de AWS Academy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceso-e-inicio-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso e inicio del Laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iniciar-el-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iniciar el laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceso-a-los-servicios-de-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso a los servicios de AWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cierre-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cierre del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../despliegue_instancia_ec2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue de instancia EC2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#limitaciones-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceso-al-laboratorio-de-aws-academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso al laboratorio de AWS Academy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acceso al laboratorio de AWS Academy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceso-e-inicio-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso e inicio del Laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iniciar-el-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iniciar el laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceso-a-los-servicios-de-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso a los servicios de AWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cierre-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cierre del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="uso-del-laboratorio-de-aws-academy">Uso del Laboratorio de AWS Academy</h1>
+<p>En esta página se proporcionará información sobre cómo utilizar el laboratorio de AWS Academy para realizar prácticas y ejercicios relacionados con los servicios de AWS. El laboratorio de AWS Academy es un entorno seguro y controlado que permite a los estudiantes acceder a los servicios de AWS y realizar prácticas sin afectar a los recursos de producción.</p>
+<p>Para acceder al laboratorio, los estudiantes deben registrarse en AWS Academy y obtener aprobación del instructor. Una vez aprobados, los estudiantes pueden iniciar sesión en el laboratorio y comenzar a utilizar los servicios de AWS para realizar sus prácticas.</p>
+<h3 id="limitaciones-del-laboratorio">Limitaciones del laboratorio</h3>
+<p>El labotario de AWS Academy tiene ciertas limitaciones en cuanto a los recursos disponibles y el tiempo de uso. Los estudiantes deben cumplir con las políticas de uso del laboratorio y no exceder los límites establecidos para evitar interrupciones en el servicio.</p>
+<p>Hay que tener en cuenta las siguientes limitaciones del laboratorio de AWS Academy:</p>
+<ul>
+<li><strong>Recursos limitados</strong>: El laboratorio tiene un conjunto limitado de recursos disponibles para los estudiantes, como instancias EC2, almacenamiento S3 y bases de datos RDS. Los estudiantes deben utilizar estos recursos de manera eficiente y no exceder los límites establecidos.</li>
+<li><strong>Tiempo de uso limitado</strong>: El laboratorio tiene un tiempo de uso limitado para cada sesión. Los estudiantes deben completar sus prácticas dentro del tiempo asignado y cerrar sesión al finalizar para liberar los recursos para otros estudiantes. Cada sesión consta de 4 horas, y se recomienda a los estudiantes que guarden su trabajo y cierren sesión antes de que expire el tiempo asignado.</li>
+<li><strong>Créditos limitados</strong>: El laboratorio tiene un límite de créditos disponibles para cada estudiante. Los estudiantes deben utilizar estos créditos de manera eficiente y no exceder los límites establecidos. Cada estudiante tiene un límite de 50$ créditos por curso, y se recomienda a los estudiantes que utilicen sus créditos de manera eficiente para completar sus prácticas.</li>
+<li><strong>Límite de tiempo</strong>: el labotatorio tiene un tiempo limitado mientras el curso este activo (4 meses), y se recomienda a los estudiantes que completen sus prácticas dentro de este tiempo para evitar la pérdida de acceso al laboratorio. </li>
+<li><strong>Políticas de uso</strong>: Los estudiantes deben cumplir con las políticas de uso del laboratorio, que incluyen no realizar actividades maliciosas, no compartir credenciales de acceso y no utilizar los recursos del laboratorio para fines no relacionados con el curso. Cualquier violación de estas políticas puede resultar en la revocación del acceso al laboratorio y otras acciones disciplinarias.</li>
+</ul>
+<h2 id="acceso-al-laboratorio-de-aws-academy">Acceso al laboratorio de AWS Academy</h2>
+<p>Para acceder al laboratorio de AWS Academy, los estudiantes deben seguir los siguientes pasos:</p>
+<ul>
+<li>Registrarse en AWS Academy (https://aws.instructure.com) utilizando el correo electrónico proporcionado por el instructor.</li>
+<li>Esperar la aprobación del instructor para acceder al laboratorio.</li>
+<li>Iniciar sesión en el laboratorio utilizando las credenciales proporcionadas por AWS Academy.</li>
+</ul>
+<p>Una vez se acceder al curso del labotorio deberíamos ver algo así:</p>
+<figure>
+    <img src="../../img/iniciocurso.png" alt="Laboratorio de AWS Academy" width="600">
+    <figcaption>Inicio de Laboratorio de AWS Academy</figcaption>
+</figure>
+
+<p>Este es el inicio del curso; donde los estudiantes accederán a diferentes recursos educativos y materiales de aprendizaje proporcionados por AWS Academy. Los estudiantes podrán utilizar los servicios de AWS para crear y administrar aplicaciones y servicios en la nube, siguiendo las instrucciones proporcionadas por el instructor.</p>
+<h3 id="acceso-e-inicio-del-laboratorio">Acceso e inicio del Laboratorio</h3>
+<p>En el caso de querer acceder al laboratorio de AWS Academy; se debe de acceder a la parte de módulos (contenidos); donde están los contenidos del curso.</p>
+<p>En este apartado, puedes acceder a diferentes módulos y recursos educativos proporcionados por AWS Academy. Los estudiantes pueden seleccionar el módulo que deseen y seguir las instrucciones proporcionadas para completar las prácticas y ejercicios relacionados con los servicios de AWS.</p>
+<p>Nos centraremos en el tercer apartado llamado "
+Lanzamiento del Laboratorio para el alumnado de AWS Academy ":</p>
+<figure>
+    <img src="../../img/lanzamientolab.png" alt="Lanzamiento del Laboratorio de AWS Academy" width="800">
+    <figcaption>Lanzamiento del Laboratorio de AWS Academy</figcaption>
+</figure>
+
+<p>Una vez dentro, aparecerá una consola de AWS Academy, donde los estudiantes podrán acceder a los servicios de AWS y realizar prácticas en un entorno seguro y controlado. Los estudiantes pueden utilizar los servicios de AWS para crear y administrar aplicaciones y servicios en la nube, siguiendo las instrucciones proporcionadas por el instructor.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>La primera vez que se accede al laboratorio aparecerá un acuerdo de licencia que debe aceptarse para poder utilizar el laboratorio. Los estudiantes deben leer y aceptar los términos y condiciones del acuerdo de licencia antes de continuar.</p>
+</div>
+<p>Veamos esta pantalla:</p>
+<figure>
+    <img src="../../img/accesolab.png" alt="Acceso al Laboratorio de AWS Academy" width="800">
+    <figcaption>Acceso al Laboratorio de AWS Academy</figcaption>
+</figure>
+
+<p>En esta pantalla, los estudiantes pueden controlar un pequeño laboratorio de AWS Academy a través de una consola web.</p>
+<ul>
+<li>En la parte superior, los estudiantes pueden ver el tiempo restante de la sesión y el número de créditos disponibles para utilizar en el laboratorio; además del estado del laboratorio (activo o inactivo).</li>
+<li>En la parte inferior izquierda, los estudiantes pueden ver una consola con la que pueden interactuar con los servicios de AWS y realizar prácticas en un entorno seguro y controlado.</li>
+<li>En la parte inferior derecha, los estudiantes pueden ver un panel de control con información sobre los servicios de AWS disponibles en el laboratorio, como instancias EC2, almacenamiento S3 y bases de datos RDS. Los estudiantes pueden utilizar este panel para crear y administrar recursos en el laboratorio.</li>
+</ul>
+<h3 id="iniciar-el-laboratorio">Iniciar el laboratorio</h3>
+<p>Para iniciar el laboratorio, los estudiantes deben hacer clic en el botón "Iniciar laboratorio" (<em>Start Lab</em>) en la parte superior de la pantalla. Una vez iniciado, los estudiantes pueden comenzar a utilizar los servicios de AWS para realizar prácticas y ejercicios relacionados con los servicios de AWS.</p>
+<p>Podrás observar que en la parte superior izquierda aparece un AWS con un indicador de diferente color; el indicador de estado del laboratorio. Los colores indican lo siguiente:</p>
+<ul>
+<li>Rojo: el laboratorio no está activo y no se pueden utilizar los servicios de AWS.</li>
+<li>Amarillo: el laboratorio está en proceso de inicio y los servicios de AWS estarán disponibles en breve.</li>
+<li>Verde: el laboratorio está activo y los servicios de AWS están disponibles para su uso.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>La primera vez que se inicia el laboratorio, puede tardar unos minutos en estar completamente activo. Los estudiantes deben esperar a que el indicador de estado del laboratorio se vuelva verde antes de comenzar a utilizar los servicios de AWS. En caso de no responder puedes refrescar la página y volver a iniciar el laboratorio.</p>
+</div>
+<p>Podrás observar que en la parte superior derecha aparecen los créditos disponibles para utilizar en el laboratorio. Los estudiantes deben utilizar estos créditos de manera eficiente y no exceder los límites establecidos para evitar interrupciones en el servicio.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Si el laboratorio se queda sin créditos, los estudiantes no podrán utilizar los servicios de AWS y deberán esperar a que se le de un nuevo acceso al laboratorio. Por lo tanto, es importante utilizar los créditos de manera eficiente y no exceder los límites establecidos para evitar interrupciones en el servicio. En caso de duda, consulta con tu instructor para obtener más información sobre cómo utilizar los créditos de manera eficiente y evitar interrupciones en el servicio.</p>
+</div>
+<h3 id="acceso-a-los-servicios-de-aws">Acceso a los servicios de AWS</h3>
+<p>Para acceder a los servicios de AWS, una vez iniciado el laboratorio (Estado AWS Verde), los estudiantes pueden utilizar la consola de AWS proporcionada en la parte inferior izquierda de la pantalla. Los estudiantes pueden acceder a diferentes servicios de AWS, como instancias EC2, almacenamiento S3 y bases de datos RDS, y realizar prácticas y ejercicios relacionados con los servicios de AWS.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Las opciones del laboratorio de AWS Academy son limitadas y no se pueden utilizar todos los servicios de AWS disponibles en la plataforma. Los estudiantes deben seguir las instrucciones proporcionadas por el instructor y utilizar los servicios de AWS disponibles en el laboratorio para completar sus prácticas y ejercicios.</p>
+</div>
+<h3 id="cierre-del-laboratorio">Cierre del laboratorio</h3>
+<p>Una vez acabada la sesión de laboratorio, los estudiantes deben hacer clic en el botón "Cerrar laboratorio" (<em>End Lab</em>) en la parte superior de la pantalla. Esto liberará los recursos utilizados en el laboratorio y permitirá a otros estudiantes acceder a ellos.</p>
+<p>Debes tener en cuenta que aunque no este el laboratorio activo, los recursos utilizados en el laboratorio seguirán consumiendo créditos. Por lo tanto, es importante cerrar el laboratorio al finalizar la sesión para liberar los recursos y evitar el consumo innecesario de créditos.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Víctor Suárez. IES La Puebla de Vicar.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
